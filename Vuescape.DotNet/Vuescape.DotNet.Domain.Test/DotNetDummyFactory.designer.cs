@@ -43,6 +43,7 @@ namespace Vuescape.DotNet.Domain.Test
                     var availableTypes = new[]
                     {
                         typeof(DownloadAction),
+                        typeof(InvokeAction),
                         typeof(NavigationAction),
                         typeof(NoAction),
                         typeof(SelectNavigationAction)
@@ -211,6 +212,7 @@ namespace Vuescape.DotNet.Domain.Test
                         typeof(ChicletGridComponent),
                         typeof(DownloadAction),
                         typeof(FileUploadComponent),
+                        typeof(InvokeAction),
                         typeof(NavigationAction),
                         typeof(NoAction),
                         typeof(ReadOnlyFileUploadComponent),
@@ -287,6 +289,16 @@ namespace Vuescape.DotNet.Domain.Test
                                  A.Dummy<string>(),
                                  A.Dummy<string>(),
                                  A.Dummy<HoverContentKind>(),
+                                 A.Dummy<string>()));
+
+            AutoFixtureBackedDummyFactory.AddDummyCreator(
+                () => new InvokeAction(
+                                 A.Dummy<InvokeActionPayload>()));
+
+            AutoFixtureBackedDummyFactory.AddDummyCreator(
+                () => new InvokeActionPayload(
+                                 A.Dummy<string>(),
+                                 A.Dummy<InvokeMethod?>(),
                                  A.Dummy<string>()));
 
             AutoFixtureBackedDummyFactory.AddDummyCreator(

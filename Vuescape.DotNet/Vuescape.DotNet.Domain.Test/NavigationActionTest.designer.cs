@@ -144,6 +144,7 @@ namespace Vuescape.DotNet.Domain.Test
                         A.Dummy<ChicletGridComponent>(),
                         A.Dummy<DownloadAction>(),
                         A.Dummy<FileUploadComponent>(),
+                        A.Dummy<InvokeAction>(),
                         A.Dummy<NoAction>(),
                         A.Dummy<ReadOnlyFileUploadComponent>(),
                         A.Dummy<SelectComponent>(),

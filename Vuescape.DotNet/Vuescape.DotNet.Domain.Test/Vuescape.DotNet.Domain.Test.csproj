@@ -304,6 +304,14 @@
     <Compile Include="DownloadActionTest.designer.cs">
       <DependentUpon>DownloadActionTest.cs</DependentUpon>
     </Compile>
+    <Compile Include="InvokeActionPayloadTest.cs" />
+    <Compile Include="InvokeActionPayloadTest.designer.cs">
+      <DependentUpon>InvokeActionPayloadTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InvokeActionTest.cs" />
+    <Compile Include="InvokeActionTest.designer.cs">
+      <DependentUpon>InvokeActionTest.cs</DependentUpon>
+    </Compile>
     <Compile Include="FileUploadComponentPayloadTest.designer.cs">
       <DependentUpon>FileUploadComponentPayloadTest.cs</DependentUpon>
     </Compile>

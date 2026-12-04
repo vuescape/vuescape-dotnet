@@ -153,6 +153,15 @@
     <Compile Include="Models\DynamicUI\Action\DownloadAction.designer.cs">
       <DependentUpon>DownloadAction.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\DynamicUI\Action\InvokeAction.cs" />
+    <Compile Include="Models\DynamicUI\Action\InvokeAction.designer.cs">
+      <DependentUpon>InvokeAction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DynamicUI\Action\Payload\InvokeActionPayload.cs" />
+    <Compile Include="Models\DynamicUI\Action\Payload\InvokeActionPayload.designer.cs">
+      <DependentUpon>InvokeActionPayload.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DynamicUI\Action\Payload\InvokeMethod.cs" />
     <Compile Include="Models\DynamicUI\Action\NavigationAction.cs" />
     <Compile Include="Models\DynamicUI\Action\NavigationAction.designer.cs">
       <DependentUpon>NavigationAction.cs</DependentUpon>

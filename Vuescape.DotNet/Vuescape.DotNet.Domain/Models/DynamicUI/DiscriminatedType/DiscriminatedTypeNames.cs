@@ -33,6 +33,11 @@ namespace Vuescape.DotNet.Domain
         public static readonly string DownloadAction = "action.download";
 
         /// <summary>
+        /// Identifies a discriminated type representing an action that sends a request to the server to change something.
+        /// </summary>
+        public static readonly string InvokeAction = "action.invoke";
+
+        /// <summary>
         /// Identifies a discriminated type representing a selection-based navigation action.
         /// </summary>
         public static readonly string SelectNavigationAction = "action.selectNavigate";

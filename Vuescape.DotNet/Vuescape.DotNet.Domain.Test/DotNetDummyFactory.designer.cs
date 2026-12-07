@@ -590,7 +590,8 @@ namespace Vuescape.DotNet.Domain.Test
                                  A.Dummy<IReadOnlyList<TableRow>>(),
                                  A.Dummy<IReadOnlyList<TableRow>>(),
                                  A.Dummy<IReadOnlyList<string>>(),
-                                 A.Dummy<TableAppearance>()));
+                                 A.Dummy<TableAppearance>(),
+                                 A.Dummy<bool?>()));
 
             AutoFixtureBackedDummyFactory.AddDummyCreator(
                 () => new TableRow(

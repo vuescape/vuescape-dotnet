@@ -26,6 +26,7 @@ namespace Vuescape.DotNet.Domain
         /// <param name="footerRows">OPTIONAL rows shown below the rows, e.g. totals, which stay in place when the rows scroll or are sorted.  Their cells are keyed by column identifier, like a row's, and can span columns (<see cref="TableCell.Colspan"/>).  Child rows are not shown.  DEFAULT is no footer rows.</param>
         /// <param name="footnotes">OPTIONAL notes shown as text below the table, top to bottom, e.g. how to read its numbers.  They are not part of the table: they don't stay in place when the rows scroll.  DEFAULT is no footnotes.</param>
         /// <param name="appearance">OPTIONAL how the table looks as a whole, e.g. its borders.  DEFAULT is striped rows with a line around every cell.</param>
+        /// <param name="isSearchable">OPTIONAL value indicating whether the table has a search box above it.  A row matches when each word searched for is in one of its cells' shown values, in any case.  The search, like the columns' filters (<see cref="TableColumn.IsFilterable"/>), applies to the rows the table has, with a count of the rows it shows.  DEFAULT is no search box.</param>
         public TableComponentPayload(
             string id,
             IReadOnlyList<TableColumn> columns,
@@ -33,7 +34,8 @@ namespace Vuescape.DotNet.Domain
             IReadOnlyList<TableRow> headerRows = null,
             IReadOnlyList<TableRow> footerRows = null,
             IReadOnlyList<string> footnotes = null,
-            TableAppearance appearance = null)
+            TableAppearance appearance = null,
+            bool? isSearchable = null)
         {
             new { id }.AsArg().Must().NotBeNullNorWhiteSpace();
             new { columns }.AsArg().Must().NotBeNullNorEmptyEnumerableNorContainAnyNulls();
@@ -50,6 +52,7 @@ namespace Vuescape.DotNet.Domain
             this.FooterRows = footerRows;
             this.Footnotes = footnotes;
             this.Appearance = appearance;
+            this.IsSearchable = isSearchable;
         }
 
         /// <summary>
@@ -90,5 +93,11 @@ namespace Vuescape.DotNet.Domain
         /// Optional.  Null means striped rows with a line around every cell.
         /// </summary>
         public TableAppearance Appearance { get; private set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the table has a search box above it.
+        /// Optional.  Null means no search box.
+        /// </summary>
+        public bool? IsSearchable { get; private set; }
     }
 }

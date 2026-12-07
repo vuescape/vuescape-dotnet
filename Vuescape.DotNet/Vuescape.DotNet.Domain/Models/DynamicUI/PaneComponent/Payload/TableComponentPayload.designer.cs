@@ -75,7 +75,8 @@ namespace Vuescape.DotNet.Domain
                       && this.HeaderRows.IsEqualTo(other.HeaderRows)
                       && this.FooterRows.IsEqualTo(other.FooterRows)
                       && this.Footnotes.IsEqualTo(other.Footnotes)
-                      && this.Appearance.IsEqualTo(other.Appearance);
+                      && this.Appearance.IsEqualTo(other.Appearance)
+                      && this.IsSearchable.IsEqualTo(other.IsSearchable);
 
             return result;
         }
@@ -92,6 +93,7 @@ namespace Vuescape.DotNet.Domain
             .Hash(this.FooterRows)
             .Hash(this.Footnotes)
             .Hash(this.Appearance)
+            .Hash(this.IsSearchable)
             .Value;
 
         /// <inheritdoc />
@@ -107,7 +109,8 @@ namespace Vuescape.DotNet.Domain
                                  this.HeaderRows?.DeepClone(),
                                  this.FooterRows?.DeepClone(),
                                  this.Footnotes?.DeepClone(),
-                                 this.Appearance?.DeepClone());
+                                 this.Appearance?.DeepClone(),
+                                 this.IsSearchable?.DeepClone());
 
             return result;
         }
@@ -143,7 +146,8 @@ namespace Vuescape.DotNet.Domain
                                  this.HeaderRows?.DeepClone(),
                                  this.FooterRows?.DeepClone(),
                                  this.Footnotes?.DeepClone(),
-                                 this.Appearance?.DeepClone());
+                                 this.Appearance?.DeepClone(),
+                                 this.IsSearchable?.DeepClone());
 
             return result;
         }
@@ -179,7 +183,8 @@ namespace Vuescape.DotNet.Domain
                                  this.HeaderRows?.DeepClone(),
                                  this.FooterRows?.DeepClone(),
                                  this.Footnotes?.DeepClone(),
-                                 this.Appearance?.DeepClone());
+                                 this.Appearance?.DeepClone(),
+                                 this.IsSearchable?.DeepClone());
 
             return result;
         }
@@ -215,7 +220,8 @@ namespace Vuescape.DotNet.Domain
                                  this.HeaderRows?.DeepClone(),
                                  this.FooterRows?.DeepClone(),
                                  this.Footnotes?.DeepClone(),
-                                 this.Appearance?.DeepClone());
+                                 this.Appearance?.DeepClone(),
+                                 this.IsSearchable?.DeepClone());
 
             return result;
         }
@@ -251,7 +257,8 @@ namespace Vuescape.DotNet.Domain
                                  headerRows,
                                  this.FooterRows?.DeepClone(),
                                  this.Footnotes?.DeepClone(),
-                                 this.Appearance?.DeepClone());
+                                 this.Appearance?.DeepClone(),
+                                 this.IsSearchable?.DeepClone());
 
             return result;
         }
@@ -287,7 +294,8 @@ namespace Vuescape.DotNet.Domain
                                  this.HeaderRows?.DeepClone(),
                                  footerRows,
                                  this.Footnotes?.DeepClone(),
-                                 this.Appearance?.DeepClone());
+                                 this.Appearance?.DeepClone(),
+                                 this.IsSearchable?.DeepClone());
 
             return result;
         }
@@ -323,7 +331,8 @@ namespace Vuescape.DotNet.Domain
                                  this.HeaderRows?.DeepClone(),
                                  this.FooterRows?.DeepClone(),
                                  footnotes,
-                                 this.Appearance?.DeepClone());
+                                 this.Appearance?.DeepClone(),
+                                 this.IsSearchable?.DeepClone());
 
             return result;
         }
@@ -359,7 +368,45 @@ namespace Vuescape.DotNet.Domain
                                  this.HeaderRows?.DeepClone(),
                                  this.FooterRows?.DeepClone(),
                                  this.Footnotes?.DeepClone(),
-                                 appearance);
+                                 appearance,
+                                 this.IsSearchable?.DeepClone());
+
+            return result;
+        }
+
+        /// <summary>
+        /// Deep clones this object with a new <see cref="IsSearchable" />.
+        /// </summary>
+        /// <param name="isSearchable">The new <see cref="IsSearchable" />.  This object will NOT be deep cloned; it is used as-is.</param>
+        /// <returns>New <see cref="TableComponentPayload" /> using the specified <paramref name="isSearchable" /> for <see cref="IsSearchable" /> and a deep clone of every other property.</returns>
+        [SuppressMessage("Microsoft.Design", "CA1002:DoNotExposeGenericLists")]
+        [SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
+        [SuppressMessage("Microsoft.Design", "CA1054:UriParametersShouldNotBeStrings")]
+        [SuppressMessage("Microsoft.Naming", "CA1702:CompoundWordsShouldBeCasedCorrectly")]
+        [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly")]
+        [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly")]
+        [SuppressMessage("Microsoft.Naming", "CA1710:IdentifiersShouldHaveCorrectSuffix")]
+        [SuppressMessage("Microsoft.Naming", "CA1711:IdentifiersShouldNotHaveIncorrectSuffix")]
+        [SuppressMessage("Microsoft.Naming", "CA1715:IdentifiersShouldHaveCorrectPrefix")]
+        [SuppressMessage("Microsoft.Naming", "CA1716:IdentifiersShouldNotMatchKeywords")]
+        [SuppressMessage("Microsoft.Naming", "CA1719:ParameterNamesShouldNotMatchMemberNames")]
+        [SuppressMessage("Microsoft.Naming", "CA1720:IdentifiersShouldNotContainTypeNames")]
+        [SuppressMessage("Microsoft.Naming", "CA1722:IdentifiersShouldNotHaveIncorrectPrefix")]
+        [SuppressMessage("Microsoft.Naming", "CA1725:ParameterNamesShouldMatchBaseDeclaration")]
+        [SuppressMessage("Microsoft.Naming", "CA1726:UsePreferredTerms")]
+        [SuppressMessage("Microsoft.Naming", "CA2204:Literals should be spelled correctly")]
+        [SuppressMessage("Microsoft.Performance", "CA1822:MarkMembersAsStatic")]
+        public TableComponentPayload DeepCloneWithIsSearchable(bool? isSearchable)
+        {
+            var result = new TableComponentPayload(
+                                 this.Id?.DeepClone(),
+                                 this.Columns?.DeepClone(),
+                                 this.Rows?.DeepClone(),
+                                 this.HeaderRows?.DeepClone(),
+                                 this.FooterRows?.DeepClone(),
+                                 this.Footnotes?.DeepClone(),
+                                 this.Appearance?.DeepClone(),
+                                 isSearchable);
 
             return result;
         }
@@ -368,7 +415,7 @@ namespace Vuescape.DotNet.Domain
         [SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
         public override string ToString()
         {
-            var result = Invariant($"Vuescape.DotNet.Domain.TableComponentPayload: Id = {this.Id?.ToString(CultureInfo.InvariantCulture) ?? "<null>"}, Columns = {this.Columns?.ToString() ?? "<null>"}, Rows = {this.Rows?.ToString() ?? "<null>"}, HeaderRows = {this.HeaderRows?.ToString() ?? "<null>"}, FooterRows = {this.FooterRows?.ToString() ?? "<null>"}, Footnotes = {this.Footnotes?.ToString() ?? "<null>"}, Appearance = {this.Appearance?.ToString() ?? "<null>"}.");
+            var result = Invariant($"Vuescape.DotNet.Domain.TableComponentPayload: Id = {this.Id?.ToString(CultureInfo.InvariantCulture) ?? "<null>"}, Columns = {this.Columns?.ToString() ?? "<null>"}, Rows = {this.Rows?.ToString() ?? "<null>"}, HeaderRows = {this.HeaderRows?.ToString() ?? "<null>"}, FooterRows = {this.FooterRows?.ToString() ?? "<null>"}, Footnotes = {this.Footnotes?.ToString() ?? "<null>"}, Appearance = {this.Appearance?.ToString() ?? "<null>"}, IsSearchable = {this.IsSearchable?.ToString(CultureInfo.InvariantCulture) ?? "<null>"}.");
 
             return result;
         }
@@ -457,6 +504,13 @@ namespace Vuescape.DotNet.Domain
                 }
 
                 localValidationFailures = ValidatableExtensions.GetValidationFailures(this.Appearance, options, propertyPathTracker, nameof(this.Appearance));
+                result.AddRange(localValidationFailures);
+                if (stopOnFirstObjectWithFailures && result.Any())
+                {
+                    return;
+                }
+
+                localValidationFailures = ValidatableExtensions.GetValidationFailures(this.IsSearchable, options, propertyPathTracker, nameof(this.IsSearchable));
                 result.AddRange(localValidationFailures);
                 if (stopOnFirstObjectWithFailures && result.Any())
                 {

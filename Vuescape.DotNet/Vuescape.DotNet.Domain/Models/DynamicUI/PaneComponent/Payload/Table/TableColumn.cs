@@ -120,14 +120,17 @@ namespace Vuescape.DotNet.Domain
         public SortModeKind? SortMode { get; private set; }
 
         /// <summary>
-        /// Gets a value indicating whether the column is filterable.
+        /// Gets a value indicating whether the column has a filter in the table's header, below the columns' headings.
         /// Optional.
         /// </summary>
         public bool? IsFilterable { get; private set; }
 
         /// <summary>
-        /// Gets the filter mode for the column.
-        /// Optional.
+        /// Gets how a filterable column filters: <see cref="FilterModeKind.String"/>, text its cells' shown values contain;
+        /// <see cref="FilterModeKind.Category"/>, a pick of the values its cells show; <see cref="FilterModeKind.Date"/>, a range
+        /// of days, read from its cells' <see cref="ComparableValue.DateValue"/> or ISO 8601 <see cref="ComparableValue.StringValue"/>;
+        /// <see cref="FilterModeKind.Boolean"/>, yes or no, read from its cells' <see cref="ComparableValue.BooleanValue"/>.
+        /// Optional.  Null means <see cref="FilterModeKind.String"/>.
         /// </summary>
         public FilterModeKind? FilterMode { get; private set; }
 

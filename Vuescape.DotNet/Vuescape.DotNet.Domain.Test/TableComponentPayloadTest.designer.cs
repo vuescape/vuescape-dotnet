@@ -48,7 +48,7 @@ namespace Vuescape.DotNet.Domain.Test
                         var result = new SystemUnderTestExpectedStringRepresentation<TableComponentPayload>
                         {
                             SystemUnderTest = systemUnderTest,
-                            ExpectedStringRepresentation = Invariant($"Vuescape.DotNet.Domain.TableComponentPayload: Id = {systemUnderTest.Id?.ToString(CultureInfo.InvariantCulture) ?? "<null>"}, Columns = {systemUnderTest.Columns?.ToString() ?? "<null>"}, Rows = {systemUnderTest.Rows?.ToString() ?? "<null>"}, HeaderRows = {systemUnderTest.HeaderRows?.ToString() ?? "<null>"}, FooterRows = {systemUnderTest.FooterRows?.ToString() ?? "<null>"}, Footnotes = {systemUnderTest.Footnotes?.ToString() ?? "<null>"}, Appearance = {systemUnderTest.Appearance?.ToString() ?? "<null>"}."),
+                            ExpectedStringRepresentation = Invariant($"Vuescape.DotNet.Domain.TableComponentPayload: Id = {systemUnderTest.Id?.ToString(CultureInfo.InvariantCulture) ?? "<null>"}, Columns = {systemUnderTest.Columns?.ToString() ?? "<null>"}, Rows = {systemUnderTest.Rows?.ToString() ?? "<null>"}, HeaderRows = {systemUnderTest.HeaderRows?.ToString() ?? "<null>"}, FooterRows = {systemUnderTest.FooterRows?.ToString() ?? "<null>"}, Footnotes = {systemUnderTest.Footnotes?.ToString() ?? "<null>"}, Appearance = {systemUnderTest.Appearance?.ToString() ?? "<null>"}, IsSearchable = {systemUnderTest.IsSearchable?.ToString(CultureInfo.InvariantCulture) ?? "<null>"}."),
                         };
 
                         return result;
@@ -71,7 +71,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -93,7 +94,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -115,7 +117,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -137,7 +140,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -159,7 +163,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -181,7 +186,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -203,7 +209,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -225,7 +232,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -247,7 +255,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              new TableRow[0].Concat(referenceObject.HeaderRows).Concat(new TableRow[] { null }).Concat(referenceObject.HeaderRows).ToList(),
                                              referenceObject.FooterRows,
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -269,7 +278,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              new TableRow[0].Concat(referenceObject.FooterRows).Concat(new TableRow[] { null }).Concat(referenceObject.FooterRows).ToList(),
                                              referenceObject.Footnotes,
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -291,7 +301,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              new string[0].Concat(referenceObject.Footnotes).Concat(new string[] { null }).Concat(referenceObject.Footnotes).ToList(),
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -313,7 +324,8 @@ namespace Vuescape.DotNet.Domain.Test
                                              referenceObject.HeaderRows,
                                              referenceObject.FooterRows,
                                              new string[0].Concat(referenceObject.Footnotes).Concat(new string[] { "  \r\n  " }).Concat(referenceObject.Footnotes).ToList(),
-                                             referenceObject.Appearance);
+                                             referenceObject.Appearance,
+                                             referenceObject.IsSearchable);
 
                         return result;
                     },
@@ -339,7 +351,8 @@ namespace Vuescape.DotNet.Domain.Test
                                                       referenceObject.HeaderRows,
                                                       referenceObject.FooterRows,
                                                       referenceObject.Footnotes,
-                                                      referenceObject.Appearance),
+                                                      referenceObject.Appearance,
+                                                      referenceObject.IsSearchable),
                             ExpectedPropertyValue = referenceObject.Id,
                         };
 
@@ -364,7 +377,8 @@ namespace Vuescape.DotNet.Domain.Test
                                                       referenceObject.HeaderRows,
                                                       referenceObject.FooterRows,
                                                       referenceObject.Footnotes,
-                                                      referenceObject.Appearance),
+                                                      referenceObject.Appearance,
+                                                      referenceObject.IsSearchable),
                             ExpectedPropertyValue = referenceObject.Columns,
                         };
 
@@ -389,7 +403,8 @@ namespace Vuescape.DotNet.Domain.Test
                                                       referenceObject.HeaderRows,
                                                       referenceObject.FooterRows,
                                                       referenceObject.Footnotes,
-                                                      referenceObject.Appearance),
+                                                      referenceObject.Appearance,
+                                                      referenceObject.IsSearchable),
                             ExpectedPropertyValue = referenceObject.Rows,
                         };
 
@@ -414,7 +429,8 @@ namespace Vuescape.DotNet.Domain.Test
                                                       referenceObject.HeaderRows,
                                                       referenceObject.FooterRows,
                                                       referenceObject.Footnotes,
-                                                      referenceObject.Appearance),
+                                                      referenceObject.Appearance,
+                                                      referenceObject.IsSearchable),
                             ExpectedPropertyValue = referenceObject.HeaderRows,
                         };
 
@@ -439,7 +455,8 @@ namespace Vuescape.DotNet.Domain.Test
                                                       referenceObject.HeaderRows,
                                                       referenceObject.FooterRows,
                                                       referenceObject.Footnotes,
-                                                      referenceObject.Appearance),
+                                                      referenceObject.Appearance,
+                                                      referenceObject.IsSearchable),
                             ExpectedPropertyValue = referenceObject.FooterRows,
                         };
 
@@ -464,7 +481,8 @@ namespace Vuescape.DotNet.Domain.Test
                                                       referenceObject.HeaderRows,
                                                       referenceObject.FooterRows,
                                                       referenceObject.Footnotes,
-                                                      referenceObject.Appearance),
+                                                      referenceObject.Appearance,
+                                                      referenceObject.IsSearchable),
                             ExpectedPropertyValue = referenceObject.Footnotes,
                         };
 
@@ -489,13 +507,40 @@ namespace Vuescape.DotNet.Domain.Test
                                                       referenceObject.HeaderRows,
                                                       referenceObject.FooterRows,
                                                       referenceObject.Footnotes,
-                                                      referenceObject.Appearance),
+                                                      referenceObject.Appearance,
+                                                      referenceObject.IsSearchable),
                             ExpectedPropertyValue = referenceObject.Appearance,
                         };
 
                         return result;
                     },
                     PropertyName = "Appearance",
+                })
+            .AddScenario(() =>
+                new ConstructorPropertyAssignmentTestScenario<TableComponentPayload>
+                {
+                    Name = "IsSearchable should return same 'isSearchable' parameter passed to constructor when getting",
+                    SystemUnderTestExpectedPropertyValueFunc = () =>
+                    {
+                        var referenceObject = A.Dummy<TableComponentPayload>();
+
+                        var result = new SystemUnderTestExpectedPropertyValue<TableComponentPayload>
+                        {
+                            SystemUnderTest = new TableComponentPayload(
+                                                      referenceObject.Id,
+                                                      referenceObject.Columns,
+                                                      referenceObject.Rows,
+                                                      referenceObject.HeaderRows,
+                                                      referenceObject.FooterRows,
+                                                      referenceObject.Footnotes,
+                                                      referenceObject.Appearance,
+                                                      referenceObject.IsSearchable),
+                            ExpectedPropertyValue = referenceObject.IsSearchable,
+                        };
+
+                        return result;
+                    },
+                    PropertyName = "IsSearchable",
                 });
 
         private static readonly DeepCloneWithTestScenarios<TableComponentPayload> DeepCloneWithTestScenarios = new DeepCloneWithTestScenarios<TableComponentPayload>()
@@ -638,6 +683,26 @@ namespace Vuescape.DotNet.Domain.Test
 
                         return result;
                     },
+                })
+            .AddScenario(() =>
+                new DeepCloneWithTestScenario<TableComponentPayload>
+                {
+                    Name = "DeepCloneWithIsSearchable should deep clone object and replace IsSearchable with the provided isSearchable",
+                    WithPropertyName = "IsSearchable",
+                    SystemUnderTestDeepCloneWithValueFunc = () =>
+                    {
+                        var systemUnderTest = A.Dummy<TableComponentPayload>();
+
+                        var referenceObject = A.Dummy<TableComponentPayload>().ThatIs(_ => !systemUnderTest.IsSearchable.IsEqualTo(_.IsSearchable));
+
+                        var result = new SystemUnderTestDeepCloneWithValue<TableComponentPayload>
+                        {
+                            SystemUnderTest = systemUnderTest,
+                            DeepCloneWithValue = referenceObject.IsSearchable,
+                        };
+
+                        return result;
+                    },
                 });
 
         private static readonly TableComponentPayload ReferenceObjectForEquatableTestScenarios = A.Dummy<TableComponentPayload>();
@@ -657,7 +722,8 @@ namespace Vuescape.DotNet.Domain.Test
                                 ReferenceObjectForEquatableTestScenarios.HeaderRows,
                                 ReferenceObjectForEquatableTestScenarios.FooterRows,
                                 ReferenceObjectForEquatableTestScenarios.Footnotes,
-                                ReferenceObjectForEquatableTestScenarios.Appearance),
+                                ReferenceObjectForEquatableTestScenarios.Appearance,
+                                ReferenceObjectForEquatableTestScenarios.IsSearchable),
                     },
                     ObjectsThatAreNotEqualToReferenceObject = new TableComponentPayload[]
                     {
@@ -668,7 +734,8 @@ namespace Vuescape.DotNet.Domain.Test
                                 ReferenceObjectForEquatableTestScenarios.HeaderRows,
                                 ReferenceObjectForEquatableTestScenarios.FooterRows,
                                 ReferenceObjectForEquatableTestScenarios.Footnotes,
-                                ReferenceObjectForEquatableTestScenarios.Appearance),
+                                ReferenceObjectForEquatableTestScenarios.Appearance,
+                                ReferenceObjectForEquatableTestScenarios.IsSearchable),
                         new TableComponentPayload(
                                 ReferenceObjectForEquatableTestScenarios.Id,
                                 A.Dummy<TableComponentPayload>().Whose(_ => !_.Columns.IsEqualTo(ReferenceObjectForEquatableTestScenarios.Columns)).Columns,
@@ -676,7 +743,8 @@ namespace Vuescape.DotNet.Domain.Test
                                 ReferenceObjectForEquatableTestScenarios.HeaderRows,
                                 ReferenceObjectForEquatableTestScenarios.FooterRows,
                                 ReferenceObjectForEquatableTestScenarios.Footnotes,
-                                ReferenceObjectForEquatableTestScenarios.Appearance),
+                                ReferenceObjectForEquatableTestScenarios.Appearance,
+                                ReferenceObjectForEquatableTestScenarios.IsSearchable),
                         new TableComponentPayload(
                                 ReferenceObjectForEquatableTestScenarios.Id,
                                 ReferenceObjectForEquatableTestScenarios.Columns,
@@ -684,7 +752,8 @@ namespace Vuescape.DotNet.Domain.Test
                                 ReferenceObjectForEquatableTestScenarios.HeaderRows,
                                 ReferenceObjectForEquatableTestScenarios.FooterRows,
                                 ReferenceObjectForEquatableTestScenarios.Footnotes,
-                                ReferenceObjectForEquatableTestScenarios.Appearance),
+                                ReferenceObjectForEquatableTestScenarios.Appearance,
+                                ReferenceObjectForEquatableTestScenarios.IsSearchable),
                         new TableComponentPayload(
                                 ReferenceObjectForEquatableTestScenarios.Id,
                                 ReferenceObjectForEquatableTestScenarios.Columns,
@@ -692,7 +761,8 @@ namespace Vuescape.DotNet.Domain.Test
                                 A.Dummy<TableComponentPayload>().Whose(_ => !_.HeaderRows.IsEqualTo(ReferenceObjectForEquatableTestScenarios.HeaderRows)).HeaderRows,
                                 ReferenceObjectForEquatableTestScenarios.FooterRows,
                                 ReferenceObjectForEquatableTestScenarios.Footnotes,
-                                ReferenceObjectForEquatableTestScenarios.Appearance),
+                                ReferenceObjectForEquatableTestScenarios.Appearance,
+                                ReferenceObjectForEquatableTestScenarios.IsSearchable),
                         new TableComponentPayload(
                                 ReferenceObjectForEquatableTestScenarios.Id,
                                 ReferenceObjectForEquatableTestScenarios.Columns,
@@ -700,7 +770,8 @@ namespace Vuescape.DotNet.Domain.Test
                                 ReferenceObjectForEquatableTestScenarios.HeaderRows,
                                 A.Dummy<TableComponentPayload>().Whose(_ => !_.FooterRows.IsEqualTo(ReferenceObjectForEquatableTestScenarios.FooterRows)).FooterRows,
                                 ReferenceObjectForEquatableTestScenarios.Footnotes,
-                                ReferenceObjectForEquatableTestScenarios.Appearance),
+                                ReferenceObjectForEquatableTestScenarios.Appearance,
+                                ReferenceObjectForEquatableTestScenarios.IsSearchable),
                         new TableComponentPayload(
                                 ReferenceObjectForEquatableTestScenarios.Id,
                                 ReferenceObjectForEquatableTestScenarios.Columns,
@@ -708,7 +779,8 @@ namespace Vuescape.DotNet.Domain.Test
                                 ReferenceObjectForEquatableTestScenarios.HeaderRows,
                                 ReferenceObjectForEquatableTestScenarios.FooterRows,
                                 A.Dummy<TableComponentPayload>().Whose(_ => !_.Footnotes.IsEqualTo(ReferenceObjectForEquatableTestScenarios.Footnotes)).Footnotes,
-                                ReferenceObjectForEquatableTestScenarios.Appearance),
+                                ReferenceObjectForEquatableTestScenarios.Appearance,
+                                ReferenceObjectForEquatableTestScenarios.IsSearchable),
                         new TableComponentPayload(
                                 ReferenceObjectForEquatableTestScenarios.Id,
                                 ReferenceObjectForEquatableTestScenarios.Columns,
@@ -716,7 +788,17 @@ namespace Vuescape.DotNet.Domain.Test
                                 ReferenceObjectForEquatableTestScenarios.HeaderRows,
                                 ReferenceObjectForEquatableTestScenarios.FooterRows,
                                 ReferenceObjectForEquatableTestScenarios.Footnotes,
-                                A.Dummy<TableComponentPayload>().Whose(_ => !_.Appearance.IsEqualTo(ReferenceObjectForEquatableTestScenarios.Appearance)).Appearance),
+                                A.Dummy<TableComponentPayload>().Whose(_ => !_.Appearance.IsEqualTo(ReferenceObjectForEquatableTestScenarios.Appearance)).Appearance,
+                                ReferenceObjectForEquatableTestScenarios.IsSearchable),
+                        new TableComponentPayload(
+                                ReferenceObjectForEquatableTestScenarios.Id,
+                                ReferenceObjectForEquatableTestScenarios.Columns,
+                                ReferenceObjectForEquatableTestScenarios.Rows,
+                                ReferenceObjectForEquatableTestScenarios.HeaderRows,
+                                ReferenceObjectForEquatableTestScenarios.FooterRows,
+                                ReferenceObjectForEquatableTestScenarios.Footnotes,
+                                ReferenceObjectForEquatableTestScenarios.Appearance,
+                                A.Dummy<TableComponentPayload>().Whose(_ => !_.IsSearchable.IsEqualTo(ReferenceObjectForEquatableTestScenarios.IsSearchable)).IsSearchable),
                     },
                     ObjectsThatAreNotOfTheSameTypeAsReferenceObject = new object[]
                     {
@@ -1095,7 +1177,7 @@ namespace Vuescape.DotNet.Domain.Test
             [SuppressMessage("Microsoft.Naming", "CA2204:Literals should be spelled correctly")]
             public static void DeepCloneWith___Should_deep_clone_object_and_replace_the_associated_property_with_the_provided_value___When_called()
             {
-                var propertyNames = new string[] { "Id", "Columns", "Rows", "HeaderRows", "FooterRows", "Footnotes", "Appearance" };
+                var propertyNames = new string[] { "Id", "Columns", "Rows", "HeaderRows", "FooterRows", "Footnotes", "Appearance", "IsSearchable" };
 
                 var scenarios = DeepCloneWithTestScenarios.ValidateAndPrepareForTesting();
 

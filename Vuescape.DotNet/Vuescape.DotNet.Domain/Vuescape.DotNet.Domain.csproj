@@ -162,6 +162,14 @@
       <DependentUpon>InvokeActionPayload.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\DynamicUI\Action\Payload\InvokeMethod.cs" />
+    <Compile Include="Models\DynamicUI\Action\LoadAction.cs" />
+    <Compile Include="Models\DynamicUI\Action\LoadAction.designer.cs">
+      <DependentUpon>LoadAction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DynamicUI\Action\Payload\LoadActionPayload.cs" />
+    <Compile Include="Models\DynamicUI\Action\Payload\LoadActionPayload.designer.cs">
+      <DependentUpon>LoadActionPayload.cs</DependentUpon>
+    </Compile>
     <Compile Include="Models\DynamicUI\Action\NavigationAction.cs" />
     <Compile Include="Models\DynamicUI\Action\NavigationAction.designer.cs">
       <DependentUpon>NavigationAction.cs</DependentUpon>

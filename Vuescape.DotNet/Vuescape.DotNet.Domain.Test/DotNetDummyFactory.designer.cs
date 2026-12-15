@@ -44,6 +44,7 @@ namespace Vuescape.DotNet.Domain.Test
                     {
                         typeof(DownloadAction),
                         typeof(InvokeAction),
+                        typeof(LoadAction),
                         typeof(NavigationAction),
                         typeof(NoAction),
                         typeof(SelectNavigationAction)
@@ -213,6 +214,7 @@ namespace Vuescape.DotNet.Domain.Test
                         typeof(DownloadAction),
                         typeof(FileUploadComponent),
                         typeof(InvokeAction),
+                        typeof(LoadAction),
                         typeof(NavigationAction),
                         typeof(NoAction),
                         typeof(ReadOnlyFileUploadComponent),
@@ -343,6 +345,14 @@ namespace Vuescape.DotNet.Domain.Test
 
                     return result;
                 });
+
+            AutoFixtureBackedDummyFactory.AddDummyCreator(
+                () => new LoadAction(
+                                 A.Dummy<LoadActionPayload>()));
+
+            AutoFixtureBackedDummyFactory.AddDummyCreator(
+                () => new LoadActionPayload(
+                                 A.Dummy<string>()));
 
             AutoFixtureBackedDummyFactory.AddDummyCreator(
                 () => new MenuNavigationItem(

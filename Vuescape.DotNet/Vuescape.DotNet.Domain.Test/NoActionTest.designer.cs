@@ -159,6 +159,7 @@ namespace Vuescape.DotNet.Domain.Test
                         A.Dummy<DownloadAction>(),
                         A.Dummy<FileUploadComponent>(),
                         A.Dummy<InvokeAction>(),
+                        A.Dummy<LoadAction>(),
                         A.Dummy<NavigationAction>(),
                         A.Dummy<ReadOnlyFileUploadComponent>(),
                         A.Dummy<SelectComponent>(),

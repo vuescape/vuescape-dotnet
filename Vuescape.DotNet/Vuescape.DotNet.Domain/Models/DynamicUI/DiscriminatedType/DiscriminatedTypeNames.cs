@@ -38,6 +38,11 @@ namespace Vuescape.DotNet.Domain
         public static readonly string InvokeAction = "action.invoke";
 
         /// <summary>
+        /// Identifies a discriminated type representing an action that loads content to show in place, e.g. a deferred tab's table.
+        /// </summary>
+        public static readonly string LoadAction = "action.load";
+
+        /// <summary>
         /// Identifies a discriminated type representing a selection-based navigation action.
         /// </summary>
         public static readonly string SelectNavigationAction = "action.selectNavigate";

@@ -48,7 +48,10 @@ namespace Vuescape.DotNet.Domain
         public TableComponent Table { get; private set; }
 
         /// <summary>
-        /// Gets the action to perform when the tab is selected (e.g. navigate to the route that renders the report with this tab's table).
+        /// Gets the action to perform when the tab is selected: for a deferred tab, a <see cref="LoadAction"/> whose URL returns this tab with its table, shown in place,
+        /// or e.g. a navigation to the route that renders the report with this tab's table.
+        /// A <see cref="LoadAction"/> is performed every time the tab is selected.  Give it to the tab sent with its table too (the one shown first), so its rows also
+        /// load again when the user comes back to it: without one, a tab keeps the table it was sent with.
         /// </summary>
         public ActionBase OnSelectAction { get; private set; }
     }

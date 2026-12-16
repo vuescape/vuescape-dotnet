@@ -129,7 +129,8 @@ namespace Vuescape.DotNet.Domain
         /// Gets how a filterable column filters: <see cref="FilterModeKind.String"/>, text its cells' shown values contain;
         /// <see cref="FilterModeKind.Category"/>, a pick of the values its cells show; <see cref="FilterModeKind.Date"/>, a range
         /// of days, read from its cells' <see cref="ComparableValue.DateValue"/> or ISO 8601 <see cref="ComparableValue.StringValue"/>;
-        /// <see cref="FilterModeKind.Boolean"/>, yes or no, read from its cells' <see cref="ComparableValue.BooleanValue"/>.
+        /// <see cref="FilterModeKind.Boolean"/>, true or false, read from its cells' <see cref="ComparableValue.BooleanValue"/>
+        /// and offered as the text those cells show.
         /// Optional.  Null means <see cref="FilterModeKind.String"/>.
         /// </summary>
         public FilterModeKind? FilterMode { get; private set; }

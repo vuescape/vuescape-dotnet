@@ -9,13 +9,10 @@ namespace Vuescape.DotNet.Domain
     using System.Collections.Generic;
     using System.Diagnostics.CodeAnalysis;
     using System.Drawing;
-    using System.Globalization;
     using System.Linq;
 
     using OBeautifulCode.Assertion.Recipes;
     using OBeautifulCode.DataStructure;
-    using OBeautifulCode.Math.Recipes;
-    using OBeautifulCode.Type.Recipes;
 
     using static System.FormattableString;
 
@@ -251,7 +248,8 @@ namespace Vuescape.DotNet.Domain
         }
 
         /// <summary>
-        /// Gets the display value of a cell.
+        /// Gets the display value of a cell: its value as its format (e.g. a <see cref="BooleanCellValueFormat"/>) gives it, or
+        /// the value's own text when it has no format.
         /// </summary>
         /// <param name="obcHeaderRowCell">The cell to retrieve the display value from.</param>
         /// <returns>The display value as a string, or null if none exists.</returns>
@@ -268,37 +266,7 @@ namespace Vuescape.DotNet.Domain
                 var valueFormat = displayValueCell.GetCellValueFormat();
                 if (valueFormat != null)
                 {
-                    if (valueFormat is PercentCellValueFormat<decimal> percentCellValueFormat)
-                    {
-                        if (percentCellValueFormat.PercentDisplayKind != null ||
-                            percentCellValueFormat.DecimalSeparator != null ||
-                            percentCellValueFormat.DigitGroupKind != null ||
-                            percentCellValueFormat.DigitGroupSeparator != null ||
-                            percentCellValueFormat.MissingValueText != null ||
-                            percentCellValueFormat.NegativeNumberDisplayKind != null)
-                        {
-                            // TODO: Get property names dynamically
-                            throw new NotImplementedException(Invariant(
-                                $"The only currently supported properties of {nameof(PercentCellValueFormat<decimal>)} are 'RoundingStrategy' and 'NumberOfDecimalPlaces': {percentCellValueFormat}."));
-                        }
-
-                        var roundingStrategy = percentCellValueFormat.RoundingStrategy ?? MidpointRounding.AwayFromZero;
-                        var numberOfDecimalPlaces = percentCellValueFormat.NumberOfDecimalPlaces ?? 0;
-
-                        // PercentCellValueFormat is a NumberCellFormatBase<Decimal>
-                        var cellValue = (decimal)valueCell.GetCellObjectValue() * 100;
-                        var percentValue = cellValue.Round(numberOfDecimalPlaces, roundingStrategy)
-                            .ToString(CultureInfo.InvariantCulture);
-
-                        // Hard code % suffix
-                        // TODO: Implement full formatting.
-                        return percentValue + '%';
-                    }
-                    else
-                    {
-                        throw new NotImplementedException(Invariant(
-                            $"This {nameof(ICellValueFormat)} is not yet implemented: {valueFormat.GetType().ToStringReadable()}."));
-                    }
+                    return valueFormat.GetDisplayValue(valueCell.GetCellObjectValue());
                 }
             }
 

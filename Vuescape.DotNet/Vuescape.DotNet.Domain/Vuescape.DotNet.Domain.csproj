@@ -113,6 +113,7 @@
     <Compile Include="Logic\Extensions\RowFormatOptionsExtensions.cs" />
     <Compile Include="Logic\Extensions\ColumnFormatOptionsExtensions.cs" />
     <Compile Include="Logic\Extensions\ObcICellExtensions.cs" />
+    <Compile Include="Logic\Extensions\ObcICellValueFormatExtensions.cs" />
     <Compile Include="Logic\Extensions\ObcRowBaseExtensions.cs" />
     <Compile Include="Logic\Extensions\ColorExtensions.cs" />
     <Compile Include="Logic\Extensions\ObcSectionExtensions.cs" />

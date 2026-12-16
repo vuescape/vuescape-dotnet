@@ -109,21 +109,15 @@ namespace Vuescape.DotNet.Domain.Test
             Assert.Equal("45.7%", actual);
         }
 
-        [Theory]
-        [InlineData(true, "Locked")]
-        [InlineData(false, "Unlocked")]
-        public static void GetDisplayValue___Should_return_the_formats_text_for_the_value___When_the_cell_has_a_boolean_format(
-            bool value,
-            string expected)
+        [Fact]
+        public static void GetDisplayValue___Should_return_the_formats_text_for_the_value___When_the_cell_has_a_boolean_format()
         {
             // Arrange
-            var systemUnderTest = new ConstCell<bool>(value, valueFormat: new BooleanCellValueFormat("Locked", "Unlocked"));
+            var valueFormat = new BooleanCellValueFormat("Locked", "Unlocked");
 
-            // Act
-            var actual = systemUnderTest.GetDisplayValue();
-
-            // Assert
-            Assert.Equal(expected, actual);
+            // Act, Assert
+            Assert.Equal("Locked", new ConstCell<bool>(true, valueFormat: valueFormat).GetDisplayValue());
+            Assert.Equal("Unlocked", new ConstCell<bool>(false, valueFormat: valueFormat).GetDisplayValue());
         }
 
         [Fact]
@@ -137,22 +131,16 @@ namespace Vuescape.DotNet.Domain.Test
             Assert.Equal("Monday", new ConstCell<DayOfWeek>(DayOfWeek.Monday, valueFormat: valueFormat).GetDisplayValue());
         }
 
-        [Theory]
-        [InlineData(true, "Yes")]
-        [InlineData(false, "No")]
-        [InlineData(null, "Unknown")]
-        public static void GetDisplayValue___Should_return_the_formats_text_for_a_missing_value_too___When_a_nullable_bool_has_a_categorical_format(
-            bool? value,
-            string expected)
+        [Fact]
+        public static void GetDisplayValue___Should_return_the_formats_text_for_a_missing_value_too___When_a_nullable_bool_has_a_categorical_format()
         {
             // Arrange
             var valueFormat = new CategoricalCellValueFormat<bool?>(new Dictionary<bool?, string> { { true, "Yes" }, { false, "No" } }, "Unknown");
 
-            // Act
-            var actual = new ConstCell<bool?>(value, valueFormat: valueFormat).GetDisplayValue();
-
-            // Assert
-            Assert.Equal(expected, actual);
+            // Act, Assert
+            Assert.Equal("Yes", new ConstCell<bool?>(true, valueFormat: valueFormat).GetDisplayValue());
+            Assert.Equal("No", new ConstCell<bool?>(false, valueFormat: valueFormat).GetDisplayValue());
+            Assert.Equal("Unknown", new ConstCell<bool?>(null, valueFormat: valueFormat).GetDisplayValue());
         }
 
         private static OBeautifulCode.DataStructure.CellFormat ToCellFormat(
